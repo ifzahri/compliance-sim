@@ -1,0 +1,30 @@
+{
+  "azure-policy": {
+    "repo": "https://github.com/Azure/azure-policy.git",
+    "commit": "f00a11fea9d0ed9db48f9eed7d1fa04ff7a9810e",
+    "date": "2026-12-05T13:51:34-08:00",
+    "licence": "MIT",
+    "paths": [
+      "built-in-policies/policyDefinitions",
+      "built-in-policies/policySetDefinitions"
+    ]
+  },
+  "azure-builtin-roles": {
+    "repo": "https://github.com/easimon/azure-builtin-roles.git",
+    "commit": "c2bf66e0a1ec225c30b556c141e69d3431f9f03c",
+    "date": "2026-12-30T12:49:40Z",
+    "licence": "MIT",
+    "paths": [
+      "azure-roles"
+    ]
+  },
+  "nist-oscal": {
+    "repo": "https://github.com/usnistgov/oscal-content.git",
+    "commit": "f0de6d8d8c059d374f15e0ae07508d82e370fc1d",
+    "date": "2026-10-22T21:56:10Z",
+    "licence": "Public domain",
+    "paths": [
+      "nist.gov/SP800-53/rev5/json"
+    ]
+  }
+}

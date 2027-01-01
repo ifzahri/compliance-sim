@@ -1,0 +1,44 @@
+{
+  "properties": {
+    "displayName": "Key vaults should retain deleted items for at least 90 days",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "A short soft-delete window limits recovery after an accidental or malicious deletion.",
+    "metadata": {
+      "version": "1.0.0",
+      "category": "keyvault",
+      "controlsFrom": "0b60c0b2-2dc2-4e1c-b5c9-abbed971de53"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "allowedValues": ["Audit", "Deny", "Disabled"],
+        "defaultValue": "Audit",
+        "metadata": {
+          "displayName": "Effect"
+        }
+      },
+      "minimumDays": {
+        "type": "Integer",
+        "defaultValue": 90
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.KeyVault/vaults"
+          },
+          {
+            "field": "Microsoft.KeyVault/vaults/softDeleteRetentionInDays",
+            "less": "[parameters('minimumDays')]"
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local state and caches
+.cache/
+.state/
+
+# Test output
+coverage/
+test-results/
+playwright-report/
+
+# Secrets and logs
+.env
+.env.*
+!.env.example
+*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local AI tooling (installed skills, agents and settings)
+.claude/
+.impeccable/
+
+# SCF is CC BY-ND 4.0: downloaded by `npm run sync:scf`, never redistributed here.
+data/scf/*
+!data/scf/README.md

@@ -1,0 +1,38 @@
+{
+  "good": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Storage/storageAccounts/stsample",
+      "type": "Microsoft.Storage/storageAccounts",
+      "name": "stsample",
+      "location": "southeastasia",
+      "sku": {
+        "name": "Standard_ZRS"
+      },
+      "kind": "StorageV2",
+      "properties": {
+        "allowBlobPublicAccess": false,
+        "supportsHttpsTrafficOnly": true,
+        "minimumTlsVersion": "TLS1_2",
+        "allowSharedKeyAccess": false
+      }
+    }
+  ],
+  "bad": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Storage/storageAccounts/stsample",
+      "type": "Microsoft.Storage/storageAccounts",
+      "name": "stsample",
+      "location": "southeastasia",
+      "sku": {
+        "name": "Standard_ZRS"
+      },
+      "kind": "StorageV2",
+      "properties": {
+        "allowBlobPublicAccess": false,
+        "supportsHttpsTrafficOnly": true,
+        "minimumTlsVersion": "TLS1_0",
+        "allowSharedKeyAccess": false
+      }
+    }
+  ]
+}

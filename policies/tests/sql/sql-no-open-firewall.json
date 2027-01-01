@@ -1,0 +1,36 @@
+{
+  "good": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Sql/servers/sql-sample/firewallRules/rule1",
+      "type": "Microsoft.Sql/servers/firewallRules",
+      "name": "rule1",
+      "location": "southeastasia",
+      "properties": {
+        "startIpAddress": "203.0.113.10",
+        "endIpAddress": "203.0.113.10"
+      }
+    }
+  ],
+  "bad": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Sql/servers/sql-sample/firewallRules/rule1",
+      "type": "Microsoft.Sql/servers/firewallRules",
+      "name": "rule1",
+      "location": "southeastasia",
+      "properties": {
+        "startIpAddress": "0.0.0.0",
+        "endIpAddress": "255.255.255.255"
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Sql/servers/sql-sample/firewallRules/rule1",
+      "type": "Microsoft.Sql/servers/firewallRules",
+      "name": "rule1",
+      "location": "southeastasia",
+      "properties": {
+        "startIpAddress": "0.0.0.0",
+        "endIpAddress": "0.0.0.0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "properties": {
+    "displayName": "AKS clusters should use Azure RBAC for Kubernetes authorization",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "Keeps cluster permissions in Azure role assignments, so they appear in access reviews.",
+    "metadata": {
+      "version": "1.0.0",
+      "category": "aks",
+      "controlsFrom": "ac4a19c2-fa67-49b4-8ae5-0b2e78c49457"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "allowedValues": ["Audit", "Deny", "Disabled"],
+        "defaultValue": "Audit",
+        "metadata": {
+          "displayName": "Effect"
+        }
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.ContainerService/managedClusters"
+          },
+          {
+            "field": "Microsoft.ContainerService/managedClusters/aadProfile.enableAzureRBAC",
+            "notEquals": "true"
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

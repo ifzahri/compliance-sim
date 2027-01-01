@@ -1,0 +1,43 @@
+{
+  "good": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.KeyVault/vaults/kv-sample",
+      "type": "Microsoft.KeyVault/vaults",
+      "name": "kv-sample",
+      "location": "southeastasia",
+      "properties": {
+        "tenantId": "00000000-0000-0000-0000-000000000002",
+        "sku": {
+          "family": "A",
+          "name": "standard"
+        },
+        "enableSoftDelete": true,
+        "softDeleteRetentionInDays": 90,
+        "enablePurgeProtection": true,
+        "enableRbacAuthorization": true,
+        "publicNetworkAccess": "Disabled"
+      }
+    }
+  ],
+  "bad": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.KeyVault/vaults/kv-sample",
+      "type": "Microsoft.KeyVault/vaults",
+      "name": "kv-sample",
+      "location": "southeastasia",
+      "properties": {
+        "tenantId": "00000000-0000-0000-0000-000000000002",
+        "sku": {
+          "family": "A",
+          "name": "standard"
+        },
+        "enableSoftDelete": true,
+        "softDeleteRetentionInDays": 90,
+        "enablePurgeProtection": true,
+        "enableRbacAuthorization": false,
+        "publicNetworkAccess": "Disabled",
+        "accessPolicies": []
+      }
+    }
+  ]
+}

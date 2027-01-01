@@ -1,0 +1,17 @@
+{
+  "guardrails": [
+    "storage-no-public-blob",
+    "keyvault-purge-protection",
+    "network-no-management-ports",
+    "compute-linux-ssh-keys-only",
+    "sql-no-public-network",
+    "aks-azure-rbac"
+  ],
+  "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16",
+  "exemption": {
+    "assignmentId": "pa-legacy",
+    "scope": "/subscriptions/3ea85c91-d204-4b7f-8c3e-61f9a2b705d4/resourceGroups/rg-edge",
+    "reason": "Approved partner SFTP gateway, moving behind the firewall",
+    "days": 30
+  }
+}

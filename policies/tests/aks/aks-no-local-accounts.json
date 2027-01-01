@@ -1,0 +1,48 @@
+{
+  "good": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.ContainerService/managedClusters/aks-sample",
+      "type": "Microsoft.ContainerService/managedClusters",
+      "name": "aks-sample",
+      "location": "southeastasia",
+      "properties": {
+        "dnsPrefix": "sample",
+        "disableLocalAccounts": true,
+        "aadProfile": {
+          "managed": true,
+          "enableAzureRBAC": true
+        },
+        "apiServerAccessProfile": {
+          "enablePrivateCluster": true
+        },
+        "networkProfile": {
+          "networkPlugin": "azure",
+          "networkPolicy": "cilium"
+        }
+      }
+    }
+  ],
+  "bad": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.ContainerService/managedClusters/aks-sample",
+      "type": "Microsoft.ContainerService/managedClusters",
+      "name": "aks-sample",
+      "location": "southeastasia",
+      "properties": {
+        "dnsPrefix": "sample",
+        "disableLocalAccounts": false,
+        "aadProfile": {
+          "managed": true,
+          "enableAzureRBAC": true
+        },
+        "apiServerAccessProfile": {
+          "enablePrivateCluster": true
+        },
+        "networkProfile": {
+          "networkPlugin": "azure",
+          "networkPolicy": "cilium"
+        }
+      }
+    }
+  ]
+}

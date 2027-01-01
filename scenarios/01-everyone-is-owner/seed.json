@@ -1,0 +1,441 @@
+{
+  "environment": {
+    "managementGroups": [
+      {
+        "id": "/providers/Microsoft.Management/managementGroups/nusantara-pay",
+        "name": "nusantara-pay"
+      }
+    ],
+    "subscriptions": [
+      {
+        "id": "7c1f4b8e-3a52-4d19-9b6e-2f8a41c0d5e3",
+        "name": "sub-dev",
+        "managementGroup": "/providers/Microsoft.Management/managementGroups/nusantara-pay"
+      },
+      {
+        "id": "b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16",
+        "name": "sub-prod",
+        "managementGroup": "/providers/Microsoft.Management/managementGroups/nusantara-pay"
+      },
+      {
+        "id": "3ea85c91-d204-4b7f-8c3e-61f9a2b705d4",
+        "name": "sub-shared",
+        "managementGroup": "/providers/Microsoft.Management/managementGroups/nusantara-pay"
+      }
+    ],
+    "resources": [
+      {
+        "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Storage/storageAccounts/stpayprod",
+        "type": "Microsoft.Storage/storageAccounts",
+        "name": "stpayprod",
+        "purpose": "Settlement files"
+      },
+      {
+        "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.KeyVault/vaults/kv-pay-prod",
+        "type": "Microsoft.KeyVault/vaults",
+        "name": "kv-pay-prod",
+        "purpose": "Payment API secrets"
+      },
+      {
+        "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Sql/servers/sql-pay-prod",
+        "type": "Microsoft.Sql/servers",
+        "name": "sql-pay-prod",
+        "purpose": "Ledger database"
+      },
+      {
+        "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.ContainerService/managedClusters/aks-pay-prod",
+        "type": "Microsoft.ContainerService/managedClusters",
+        "name": "aks-pay-prod",
+        "purpose": "Payment API"
+      },
+      {
+        "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Compute/virtualMachines/vm-batch-prod",
+        "type": "Microsoft.Compute/virtualMachines",
+        "name": "vm-batch-prod",
+        "purpose": "Nightly settlement job"
+      },
+      {
+        "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-data-prod/providers/Microsoft.Storage/storageAccounts/stdataprod",
+        "type": "Microsoft.Storage/storageAccounts",
+        "name": "stdataprod",
+        "purpose": "Transaction exports for analysts"
+      },
+      {
+        "id": "/subscriptions/7c1f4b8e-3a52-4d19-9b6e-2f8a41c0d5e3/resourceGroups/rg-payments-dev/providers/Microsoft.Storage/storageAccounts/stpaydev",
+        "type": "Microsoft.Storage/storageAccounts",
+        "name": "stpaydev",
+        "purpose": "Test files"
+      },
+      {
+        "id": "/subscriptions/7c1f4b8e-3a52-4d19-9b6e-2f8a41c0d5e3/resourceGroups/rg-payments-dev/providers/Microsoft.Compute/virtualMachines/vm-dev-tools",
+        "type": "Microsoft.Compute/virtualMachines",
+        "name": "vm-dev-tools",
+        "purpose": "Self-hosted build runner"
+      },
+      {
+        "id": "/subscriptions/3ea85c91-d204-4b7f-8c3e-61f9a2b705d4/resourceGroups/rg-platform/providers/Microsoft.ContainerRegistry/registries/acrnusantara",
+        "type": "Microsoft.ContainerRegistry/registries",
+        "name": "acrnusantara",
+        "purpose": "Container images"
+      },
+      {
+        "id": "/subscriptions/3ea85c91-d204-4b7f-8c3e-61f9a2b705d4/resourceGroups/rg-platform/providers/Microsoft.OperationalInsights/workspaces/law-nusantara",
+        "type": "Microsoft.OperationalInsights/workspaces",
+        "name": "law-nusantara",
+        "purpose": "Central logs"
+      },
+      {
+        "id": "/subscriptions/3ea85c91-d204-4b7f-8c3e-61f9a2b705d4/resourceGroups/rg-platform/providers/Microsoft.KeyVault/vaults/kv-platform",
+        "type": "Microsoft.KeyVault/vaults",
+        "name": "kv-platform",
+        "purpose": "Platform certificates"
+      }
+    ],
+    "principals": [
+      {
+        "id": "grp-platform",
+        "name": "grp-platform",
+        "type": "group",
+        "title": "Platform engineering",
+        "enabled": true
+      },
+      {
+        "id": "grp-developers",
+        "name": "grp-developers",
+        "type": "group",
+        "title": "Payments developers",
+        "enabled": true
+      },
+      {
+        "id": "grp-data",
+        "name": "grp-data",
+        "type": "group",
+        "title": "Data analysts",
+        "enabled": true
+      },
+      {
+        "id": "grp-secops",
+        "name": "grp-secops",
+        "type": "group",
+        "title": "Security operations",
+        "enabled": true
+      },
+      {
+        "id": "ayu",
+        "name": "Ayu Lestari",
+        "type": "user",
+        "title": "Platform lead",
+        "enabled": true,
+        "memberOf": ["grp-platform"],
+        "lastSignInDays": 0
+      },
+      {
+        "id": "bima",
+        "name": "Bima Prasetyo",
+        "type": "user",
+        "title": "Platform engineer",
+        "enabled": true,
+        "memberOf": ["grp-platform"],
+        "lastSignInDays": 1
+      },
+      {
+        "id": "citra",
+        "name": "Citra Halim",
+        "type": "user",
+        "title": "Senior developer",
+        "enabled": true,
+        "memberOf": ["grp-developers"],
+        "lastSignInDays": 0
+      },
+      {
+        "id": "dimas",
+        "name": "Dimas Aryanto",
+        "type": "user",
+        "title": "Developer, looks after the build runner",
+        "enabled": true,
+        "memberOf": ["grp-developers"],
+        "lastSignInDays": 2
+      },
+      {
+        "id": "eka",
+        "name": "Eka Wulandari",
+        "type": "user",
+        "title": "Data analyst",
+        "enabled": true,
+        "memberOf": ["grp-data"],
+        "lastSignInDays": 3
+      },
+      {
+        "id": "farah",
+        "name": "Farah Siregar",
+        "type": "user",
+        "title": "Security analyst",
+        "enabled": true,
+        "memberOf": ["grp-secops"],
+        "lastSignInDays": 0
+      },
+      {
+        "id": "gilang",
+        "name": "Gilang Ramadhan",
+        "type": "user",
+        "title": "Finance controller",
+        "enabled": true,
+        "lastSignInDays": 6
+      },
+      {
+        "id": "hana",
+        "name": "Hana Simanjuntak",
+        "type": "user",
+        "title": "IT service desk",
+        "enabled": true,
+        "lastSignInDays": 1
+      },
+      {
+        "id": "intan",
+        "name": "Intan Puspita",
+        "type": "user",
+        "title": "Former developer, left 74 days ago",
+        "enabled": false,
+        "lastSignInDays": 75
+      },
+      {
+        "id": "rudi",
+        "name": "Rudi Hartono (guest)",
+        "type": "guest",
+        "title": "Migration consultant, contract ended",
+        "enabled": true,
+        "lastSignInDays": 48
+      },
+      {
+        "id": "bg-admin",
+        "name": "bg-admin",
+        "type": "user",
+        "title": "Emergency access account, hardware key in the safe",
+        "enabled": true,
+        "lastSignInDays": 91
+      },
+      {
+        "id": "sp-cicd-payments",
+        "name": "sp-cicd-payments",
+        "type": "servicePrincipal",
+        "title": "Deploys the payment platform",
+        "enabled": true,
+        "lastSignInDays": 0
+      },
+      {
+        "id": "sp-backup",
+        "name": "sp-backup",
+        "type": "servicePrincipal",
+        "title": "Backup orchestration",
+        "enabled": true,
+        "lastSignInDays": 0
+      },
+      {
+        "id": "sp-legacy-reporting",
+        "name": "sp-legacy-reporting",
+        "type": "servicePrincipal",
+        "title": "Owner unknown",
+        "enabled": true,
+        "lastSignInDays": 212
+      },
+      {
+        "id": "id-batch-prod",
+        "name": "id-batch-prod",
+        "type": "managedIdentity",
+        "title": "Settlement job identity",
+        "enabled": true,
+        "attachedTo": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Compute/virtualMachines/vm-batch-prod",
+        "lastSignInDays": 0
+      },
+      {
+        "id": "id-dev-deploy",
+        "name": "id-dev-deploy",
+        "type": "managedIdentity",
+        "title": "Build runner identity",
+        "enabled": true,
+        "attachedTo": "/subscriptions/7c1f4b8e-3a52-4d19-9b6e-2f8a41c0d5e3/resourceGroups/rg-payments-dev/providers/Microsoft.Compute/virtualMachines/vm-dev-tools",
+        "lastSignInDays": 0
+      },
+      {
+        "id": "id-aks-pay",
+        "name": "id-aks-pay",
+        "type": "managedIdentity",
+        "title": "Pulls images for the payment API",
+        "enabled": true,
+        "attachedTo": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.ContainerService/managedClusters/aks-pay-prod",
+        "lastSignInDays": 0
+      }
+    ],
+    "assignments": [
+      {
+        "id": "ra-01",
+        "principalId": "bg-admin",
+        "role": "Owner",
+        "scope": "/providers/Microsoft.Management/managementGroups/nusantara-pay",
+        "note": "Approved emergency access"
+      },
+      {
+        "id": "ra-02",
+        "principalId": "grp-platform",
+        "role": "Contributor",
+        "scope": "/subscriptions/3ea85c91-d204-4b7f-8c3e-61f9a2b705d4"
+      },
+      {
+        "id": "ra-03",
+        "principalId": "ayu",
+        "role": "Owner",
+        "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16",
+        "note": "Set up during the migration"
+      },
+      {
+        "id": "ra-04",
+        "principalId": "rudi",
+        "role": "Owner",
+        "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16",
+        "note": "Temporary, for the migration"
+      },
+      {
+        "id": "ra-05",
+        "principalId": "grp-developers",
+        "role": "Contributor",
+        "scope": "/providers/Microsoft.Management/managementGroups/nusantara-pay",
+        "note": "So developers are not blocked"
+      },
+      {
+        "id": "ra-06",
+        "principalId": "citra",
+        "role": "Contributor",
+        "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod",
+        "note": "Incident in March"
+      },
+      {
+        "id": "ra-07",
+        "principalId": "hana",
+        "role": "User Access Administrator",
+        "scope": "/providers/Microsoft.Management/managementGroups/nusantara-pay",
+        "note": "Handles access requests"
+      },
+      {
+        "id": "ra-08",
+        "principalId": "sp-cicd-payments",
+        "role": "Owner",
+        "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod"
+      },
+      {
+        "id": "ra-09",
+        "principalId": "id-batch-prod",
+        "role": "Storage Blob Data Contributor",
+        "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Storage/storageAccounts/stpayprod"
+      },
+      {
+        "id": "ra-10",
+        "principalId": "id-batch-prod",
+        "role": "Key Vault Secrets User",
+        "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.KeyVault/vaults/kv-pay-prod"
+      },
+      {
+        "id": "ra-11",
+        "principalId": "id-dev-deploy",
+        "role": "Contributor",
+        "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16",
+        "note": "Reused the dev runner for a release"
+      },
+      {
+        "id": "ra-12",
+        "principalId": "id-dev-deploy",
+        "role": "Contributor",
+        "scope": "/subscriptions/7c1f4b8e-3a52-4d19-9b6e-2f8a41c0d5e3/resourceGroups/rg-payments-dev"
+      },
+      {
+        "id": "ra-13",
+        "principalId": "id-aks-pay",
+        "role": "AcrPull",
+        "scope": "/subscriptions/3ea85c91-d204-4b7f-8c3e-61f9a2b705d4/resourceGroups/rg-platform/providers/Microsoft.ContainerRegistry/registries/acrnusantara"
+      },
+      {
+        "id": "ra-14",
+        "principalId": "grp-data",
+        "role": "Storage Blob Data Owner",
+        "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-data-prod/providers/Microsoft.Storage/storageAccounts/stdataprod"
+      },
+      {
+        "id": "ra-15",
+        "principalId": "eka",
+        "role": "Contributor",
+        "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-data-prod",
+        "note": "Could not open the export files"
+      },
+      {
+        "id": "ra-16",
+        "principalId": "grp-secops",
+        "role": "Security Reader",
+        "scope": "/providers/Microsoft.Management/managementGroups/nusantara-pay"
+      },
+      {
+        "id": "ra-17",
+        "principalId": "grp-secops",
+        "role": "Reader",
+        "scope": "/providers/Microsoft.Management/managementGroups/nusantara-pay"
+      },
+      {
+        "id": "ra-18",
+        "principalId": "farah",
+        "role": "Key Vault Administrator",
+        "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.KeyVault/vaults/kv-pay-prod",
+        "note": "To review vault settings"
+      },
+      {
+        "id": "ra-19",
+        "principalId": "gilang",
+        "role": "Cost Management Reader",
+        "scope": "/providers/Microsoft.Management/managementGroups/nusantara-pay"
+      },
+      {
+        "id": "ra-20",
+        "principalId": "intan",
+        "role": "Contributor",
+        "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16"
+      },
+      {
+        "id": "ra-21",
+        "principalId": "8f0c2a51-0000-4000-8000-00000000dead",
+        "role": "Reader",
+        "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16"
+      },
+      {
+        "id": "ra-22",
+        "principalId": "sp-legacy-reporting",
+        "role": "Reader",
+        "scope": "/providers/Microsoft.Management/managementGroups/nusantara-pay"
+      },
+      {
+        "id": "ra-23",
+        "principalId": "sp-backup",
+        "role": "Backup Contributor",
+        "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16"
+      },
+      {
+        "id": "ra-24",
+        "principalId": "bima",
+        "role": "Contributor",
+        "scope": "/subscriptions/3ea85c91-d204-4b7f-8c3e-61f9a2b705d4"
+      },
+      {
+        "id": "ra-25",
+        "principalId": "dimas",
+        "role": "Virtual Machine Contributor",
+        "scope": "/subscriptions/7c1f4b8e-3a52-4d19-9b6e-2f8a41c0d5e3/resourceGroups/rg-payments-dev",
+        "note": "Maintains the build runner"
+      }
+    ]
+  },
+  "eligible": [
+    {
+      "principalId": "ayu",
+      "role": "Owner",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16",
+      "maxHours": 4,
+      "approval": "Security operations"
+    }
+  ]
+}

@@ -1,0 +1,373 @@
+[
+  {
+    "id": "release-sftp",
+    "area": "network",
+    "title": "Bank partner SFTP gateway (approved release)",
+    "expect": "allow",
+    "resource": {
+      "id": "/subscriptions/3ea85c91-d204-4b7f-8c3e-61f9a2b705d4/resourceGroups/rg-edge/providers/Microsoft.Network/networkInterfaces/nic-sftp-gateway",
+      "type": "Microsoft.Network/networkInterfaces",
+      "name": "nic-sftp-gateway",
+      "location": "southeastasia",
+      "properties": {
+        "enableIPForwarding": false,
+        "ipConfigurations": [
+          {
+            "name": "ipconfig1",
+            "properties": {
+              "subnet": {
+                "id": "/subscriptions/3ea85c91-d204-4b7f-8c3e-61f9a2b705d4/resourceGroups/rg-edge/providers/Microsoft.Network/virtualNetworks/vnet/subnets/app"
+              },
+              "publicIPAddress": {
+                "id": "/subscriptions/3ea85c91-d204-4b7f-8c3e-61f9a2b705d4/resourceGroups/rg-edge/providers/Microsoft.Network/publicIPAddresses/pip"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "storage-good",
+    "area": "storage",
+    "title": "Private storage account for receipts",
+    "expect": "allow",
+    "resource": {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Storage/storageAccounts/streceipts",
+      "type": "Microsoft.Storage/storageAccounts",
+      "name": "streceipts",
+      "location": "southeastasia",
+      "sku": {
+        "name": "Standard_ZRS"
+      },
+      "kind": "StorageV2",
+      "properties": {
+        "allowBlobPublicAccess": false,
+        "supportsHttpsTrafficOnly": true,
+        "minimumTlsVersion": "TLS1_2",
+        "allowSharedKeyAccess": false
+      }
+    }
+  },
+  {
+    "id": "storage-bad",
+    "area": "storage",
+    "title": "Storage account with public blobs",
+    "expect": "block",
+    "resource": {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Storage/storageAccounts/stcampaign",
+      "type": "Microsoft.Storage/storageAccounts",
+      "name": "stcampaign",
+      "location": "southeastasia",
+      "sku": {
+        "name": "Standard_ZRS"
+      },
+      "kind": "StorageV2",
+      "properties": {
+        "allowBlobPublicAccess": true,
+        "supportsHttpsTrafficOnly": true,
+        "minimumTlsVersion": "TLS1_2",
+        "allowSharedKeyAccess": false
+      }
+    }
+  },
+  {
+    "id": "keyvault-good",
+    "area": "keyvault",
+    "title": "Hardened vault for card tokens",
+    "expect": "allow",
+    "resource": {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.KeyVault/vaults/kv-tokens",
+      "type": "Microsoft.KeyVault/vaults",
+      "name": "kv-tokens",
+      "location": "southeastasia",
+      "properties": {
+        "tenantId": "00000000-0000-0000-0000-000000000002",
+        "sku": {
+          "family": "A",
+          "name": "standard"
+        },
+        "enableSoftDelete": true,
+        "softDeleteRetentionInDays": 90,
+        "enablePurgeProtection": true,
+        "enableRbacAuthorization": true,
+        "publicNetworkAccess": "Disabled"
+      }
+    }
+  },
+  {
+    "id": "keyvault-bad",
+    "area": "keyvault",
+    "title": "Vault without purge protection",
+    "expect": "block",
+    "resource": {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.KeyVault/vaults/kv-quick",
+      "type": "Microsoft.KeyVault/vaults",
+      "name": "kv-quick",
+      "location": "southeastasia",
+      "properties": {
+        "tenantId": "00000000-0000-0000-0000-000000000002",
+        "sku": {
+          "family": "A",
+          "name": "standard"
+        },
+        "enableSoftDelete": true,
+        "softDeleteRetentionInDays": 90,
+        "enableRbacAuthorization": true,
+        "publicNetworkAccess": "Disabled"
+      }
+    }
+  },
+  {
+    "id": "network-good",
+    "area": "network",
+    "title": "Network rule for internal SSH",
+    "expect": "allow",
+    "resource": {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Network/networkSecurityGroups/nsg-internal",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "name": "nsg-internal",
+      "location": "southeastasia",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "rule1",
+            "properties": {
+              "priority": 100,
+              "protocol": "Tcp",
+              "access": "Allow",
+              "direction": "Inbound",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "*",
+              "sourceAddressPrefix": "10.0.0.0/8",
+              "destinationPortRange": "22"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "network-bad",
+    "area": "network",
+    "title": "Network rule opening ports 20-25 to the internet",
+    "expect": "block",
+    "resource": {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Network/networkSecurityGroups/nsg-vendor",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "name": "nsg-vendor",
+      "location": "southeastasia",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "rule1",
+            "properties": {
+              "priority": 100,
+              "protocol": "Tcp",
+              "access": "Allow",
+              "direction": "Inbound",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "*",
+              "sourceAddressPrefix": "*",
+              "destinationPortRanges": ["443", "20-25"]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "nic-bad",
+    "area": "network",
+    "title": "Production server with its own public IP",
+    "expect": "block",
+    "resource": {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Network/networkInterfaces/nic-debug",
+      "type": "Microsoft.Network/networkInterfaces",
+      "name": "nic-debug",
+      "location": "southeastasia",
+      "properties": {
+        "enableIPForwarding": false,
+        "ipConfigurations": [
+          {
+            "name": "ipconfig1",
+            "properties": {
+              "subnet": {
+                "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Network/virtualNetworks/vnet/subnets/app"
+              },
+              "publicIPAddress": {
+                "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Network/publicIPAddresses/pip"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "compute-good",
+    "area": "compute",
+    "title": "Encrypted worker VM",
+    "expect": "allow",
+    "resource": {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Compute/virtualMachines/vm-worker",
+      "type": "Microsoft.Compute/virtualMachines",
+      "name": "vm-worker",
+      "location": "southeastasia",
+      "properties": {
+        "hardwareProfile": {
+          "vmSize": "Standard_D2s_v5"
+        },
+        "storageProfile": {
+          "osDisk": {
+            "name": "os",
+            "createOption": "FromImage",
+            "managedDisk": {
+              "storageAccountType": "Premium_LRS"
+            }
+          }
+        },
+        "osProfile": {
+          "computerName": "vm-sample",
+          "adminUsername": "azureuser",
+          "linuxConfiguration": {
+            "disablePasswordAuthentication": true
+          }
+        },
+        "securityProfile": {
+          "encryptionAtHost": true
+        }
+      }
+    }
+  },
+  {
+    "id": "compute-bad",
+    "area": "compute",
+    "title": "Linux VM with password sign-in",
+    "expect": "block",
+    "resource": {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Compute/virtualMachines/vm-temp",
+      "type": "Microsoft.Compute/virtualMachines",
+      "name": "vm-temp",
+      "location": "southeastasia",
+      "properties": {
+        "hardwareProfile": {
+          "vmSize": "Standard_D2s_v5"
+        },
+        "storageProfile": {
+          "osDisk": {
+            "name": "os",
+            "createOption": "FromImage",
+            "managedDisk": {
+              "storageAccountType": "Premium_LRS"
+            }
+          }
+        },
+        "osProfile": {
+          "computerName": "vm-sample",
+          "adminUsername": "azureuser",
+          "linuxConfiguration": {
+            "disablePasswordAuthentication": false
+          }
+        },
+        "securityProfile": {
+          "encryptionAtHost": true
+        }
+      }
+    }
+  },
+  {
+    "id": "sql-good",
+    "area": "sql",
+    "title": "Private reporting SQL server",
+    "expect": "allow",
+    "resource": {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Sql/servers/sql-reporting",
+      "type": "Microsoft.Sql/servers",
+      "name": "sql-reporting",
+      "location": "southeastasia",
+      "properties": {
+        "minimalTlsVersion": "1.2",
+        "publicNetworkAccess": "Disabled",
+        "administrators": {
+          "administratorType": "ActiveDirectory",
+          "azureADOnlyAuthentication": true
+        }
+      }
+    }
+  },
+  {
+    "id": "sql-bad",
+    "area": "sql",
+    "title": "SQL server open to public networks",
+    "expect": "block",
+    "resource": {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Sql/servers/sql-poc",
+      "type": "Microsoft.Sql/servers",
+      "name": "sql-poc",
+      "location": "southeastasia",
+      "properties": {
+        "minimalTlsVersion": "1.2",
+        "publicNetworkAccess": "Enabled",
+        "administrators": {
+          "administratorType": "ActiveDirectory",
+          "azureADOnlyAuthentication": true
+        }
+      }
+    }
+  },
+  {
+    "id": "aks-good",
+    "area": "aks",
+    "title": "Private fraud-scoring cluster",
+    "expect": "allow",
+    "resource": {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.ContainerService/managedClusters/aks-fraud",
+      "type": "Microsoft.ContainerService/managedClusters",
+      "name": "aks-fraud",
+      "location": "southeastasia",
+      "properties": {
+        "dnsPrefix": "sample",
+        "disableLocalAccounts": true,
+        "aadProfile": {
+          "managed": true,
+          "enableAzureRBAC": true
+        },
+        "apiServerAccessProfile": {
+          "enablePrivateCluster": true
+        },
+        "networkProfile": {
+          "networkPlugin": "azure",
+          "networkPolicy": "cilium"
+        }
+      }
+    }
+  },
+  {
+    "id": "aks-bad",
+    "area": "aks",
+    "title": "Cluster without Azure RBAC",
+    "expect": "block",
+    "resource": {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.ContainerService/managedClusters/aks-hackathon",
+      "type": "Microsoft.ContainerService/managedClusters",
+      "name": "aks-hackathon",
+      "location": "southeastasia",
+      "properties": {
+        "dnsPrefix": "sample",
+        "disableLocalAccounts": true,
+        "aadProfile": {
+          "managed": true,
+          "enableAzureRBAC": false
+        },
+        "apiServerAccessProfile": {
+          "enablePrivateCluster": true
+        },
+        "networkProfile": {
+          "networkPlugin": "azure",
+          "networkPolicy": "cilium"
+        }
+      }
+    }
+  }
+]

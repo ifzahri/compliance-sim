@@ -1,0 +1,47 @@
+{
+  "properties": {
+    "displayName": "AKS clusters should have a network policy engine",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "Without an engine, Kubernetes NetworkPolicy objects are accepted but not enforced.",
+    "metadata": {
+      "version": "1.0.0",
+      "category": "aks"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "allowedValues": ["Audit", "Deny", "Disabled"],
+        "defaultValue": "Audit",
+        "metadata": {
+          "displayName": "Effect"
+        }
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.ContainerService/managedClusters"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "Microsoft.ContainerService/managedClusters/networkProfile.networkPolicy",
+                "exists": "false"
+              },
+              {
+                "field": "Microsoft.ContainerService/managedClusters/networkProfile.networkPolicy",
+                "equals": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

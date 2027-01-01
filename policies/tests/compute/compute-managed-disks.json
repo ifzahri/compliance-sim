@@ -1,0 +1,66 @@
+{
+  "good": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Compute/virtualMachines/vm-sample",
+      "type": "Microsoft.Compute/virtualMachines",
+      "name": "vm-sample",
+      "location": "southeastasia",
+      "properties": {
+        "hardwareProfile": {
+          "vmSize": "Standard_D2s_v5"
+        },
+        "storageProfile": {
+          "osDisk": {
+            "name": "os",
+            "createOption": "FromImage",
+            "managedDisk": {
+              "storageAccountType": "Premium_LRS"
+            }
+          }
+        },
+        "osProfile": {
+          "computerName": "vm-sample",
+          "adminUsername": "azureuser",
+          "linuxConfiguration": {
+            "disablePasswordAuthentication": true
+          }
+        },
+        "securityProfile": {
+          "encryptionAtHost": true
+        }
+      }
+    }
+  ],
+  "bad": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Compute/virtualMachines/vm-sample",
+      "type": "Microsoft.Compute/virtualMachines",
+      "name": "vm-sample",
+      "location": "southeastasia",
+      "properties": {
+        "hardwareProfile": {
+          "vmSize": "Standard_D2s_v5"
+        },
+        "storageProfile": {
+          "osDisk": {
+            "name": "os",
+            "createOption": "FromImage",
+            "vhd": {
+              "uri": "https://stsample.blob.core.windows.net/vhds/os.vhd"
+            }
+          }
+        },
+        "osProfile": {
+          "computerName": "vm-sample",
+          "adminUsername": "azureuser",
+          "linuxConfiguration": {
+            "disablePasswordAuthentication": true
+          }
+        },
+        "securityProfile": {
+          "encryptionAtHost": true
+        }
+      }
+    }
+  ]
+}

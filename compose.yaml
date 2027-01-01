@@ -1,0 +1,10 @@
+# Stock emulator until our fork is ready. Bound to loopback: it accepts any credentials.
+services:
+  floci-az:
+    image: floci/floci-az:0.20.0@sha256:8e1a114d6c322691e48880dfb8f52b42b62808d86366b962621f948b0aa637f3
+    security_opt: ['no-new-privileges:true']
+    ports: ['127.0.0.1:4577:4577']
+    environment:
+      FLOCI_AZ_STORAGE_MODE: memory
+      FLOCI_AZ_SERVICES_POLICY_ENFORCEMENT: 'true'
+      FLOCI_AZ_SERVICES_POLICY_INSIGHTS: 'true'

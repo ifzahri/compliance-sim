@@ -1,0 +1,293 @@
+{
+  "good": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/networkSecurityGroups/nsg-sample",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "name": "nsg-sample",
+      "location": "southeastasia",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "rule1",
+            "properties": {
+              "priority": 100,
+              "protocol": "Tcp",
+              "access": "Allow",
+              "direction": "Inbound",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "*",
+              "sourceAddressPrefix": "10.0.0.0/8",
+              "destinationPortRange": "22"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/networkSecurityGroups/nsg-sample",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "name": "nsg-sample",
+      "location": "southeastasia",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "rule1",
+            "properties": {
+              "priority": 100,
+              "protocol": "Tcp",
+              "access": "Allow",
+              "direction": "Inbound",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "*",
+              "sourceAddressPrefix": "*",
+              "destinationPortRange": "443"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/networkSecurityGroups/nsg-sample",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "name": "nsg-sample",
+      "location": "southeastasia",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "rule1",
+            "properties": {
+              "priority": 100,
+              "protocol": "Tcp",
+              "access": "Deny",
+              "direction": "Inbound",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "*",
+              "sourceAddressPrefix": "*",
+              "destinationPortRange": "22"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/networkSecurityGroups/nsg-sample",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "name": "nsg-sample",
+      "location": "southeastasia",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "rule1",
+            "properties": {
+              "priority": 100,
+              "protocol": "Tcp",
+              "access": "Allow",
+              "direction": "Outbound",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "*",
+              "sourceAddressPrefix": "*",
+              "destinationPortRange": "22"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/networkSecurityGroups/nsg-sample",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "name": "nsg-sample",
+      "location": "southeastasia",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "rule1",
+            "properties": {
+              "priority": 100,
+              "protocol": "Tcp",
+              "access": "Allow",
+              "direction": "Inbound",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "*",
+              "sourceAddressPrefix": "Internet",
+              "destinationPortRanges": ["80", "8000-8100"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/networkSecurityGroups/nsg-sample/securityRules/rule1",
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules",
+      "name": "rule1",
+      "location": "southeastasia",
+      "properties": {
+        "priority": 100,
+        "protocol": "Tcp",
+        "access": "Allow",
+        "direction": "Inbound",
+        "sourcePortRange": "*",
+        "destinationAddressPrefix": "*",
+        "sourceAddressPrefix": "*",
+        "destinationPortRange": "443"
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/networkSecurityGroups/nsg-empty",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "name": "nsg-empty",
+      "location": "southeastasia",
+      "properties": {
+        "securityRules": []
+      }
+    }
+  ],
+  "bad": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/networkSecurityGroups/nsg-sample",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "name": "nsg-sample",
+      "location": "southeastasia",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "rule1",
+            "properties": {
+              "priority": 100,
+              "protocol": "Tcp",
+              "access": "Allow",
+              "direction": "Inbound",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "*",
+              "sourceAddressPrefix": "*",
+              "destinationPortRange": "22"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/networkSecurityGroups/nsg-sample",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "name": "nsg-sample",
+      "location": "southeastasia",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "rule1",
+            "properties": {
+              "priority": 100,
+              "protocol": "Tcp",
+              "access": "Allow",
+              "direction": "Inbound",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "*",
+              "sourceAddressPrefix": "Internet",
+              "destinationPortRange": "*"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/networkSecurityGroups/nsg-sample",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "name": "nsg-sample",
+      "location": "southeastasia",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "rule1",
+            "properties": {
+              "priority": 100,
+              "protocol": "Tcp",
+              "access": "Allow",
+              "direction": "Inbound",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "*",
+              "sourceAddressPrefix": "0.0.0.0/0",
+              "destinationPortRange": "3000-4000"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/networkSecurityGroups/nsg-sample",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "name": "nsg-sample",
+      "location": "southeastasia",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "rule1",
+            "properties": {
+              "priority": 100,
+              "protocol": "Tcp",
+              "access": "Allow",
+              "direction": "Inbound",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "*",
+              "sourceAddressPrefix": "*",
+              "destinationPortRanges": ["443", "20-25"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/networkSecurityGroups/nsg-sample",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "name": "nsg-sample",
+      "location": "southeastasia",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "rule1",
+            "properties": {
+              "priority": 100,
+              "protocol": "Tcp",
+              "access": "Allow",
+              "direction": "Inbound",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "*",
+              "sourceAddressPrefixes": ["10.0.0.0/8", "0.0.0.0/0"],
+              "destinationPortRange": "3389"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/networkSecurityGroups/nsg-sample/securityRules/rule1",
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules",
+      "name": "rule1",
+      "location": "southeastasia",
+      "properties": {
+        "priority": 100,
+        "protocol": "Tcp",
+        "access": "Allow",
+        "direction": "Inbound",
+        "sourcePortRange": "*",
+        "destinationAddressPrefix": "*",
+        "sourceAddressPrefix": "*",
+        "destinationPortRange": "22"
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/networkSecurityGroups/nsg-sample/securityRules/rule1",
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules",
+      "name": "rule1",
+      "location": "southeastasia",
+      "properties": {
+        "priority": 100,
+        "protocol": "Tcp",
+        "access": "Allow",
+        "direction": "Inbound",
+        "sourcePortRange": "*",
+        "destinationAddressPrefix": "*",
+        "sourceAddressPrefix": "*",
+        "destinationPortRanges": ["3389"]
+      }
+    }
+  ]
+}

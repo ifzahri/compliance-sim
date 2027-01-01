@@ -1,0 +1,46 @@
+{
+  "good": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/networkInterfaces/nic-sample",
+      "type": "Microsoft.Network/networkInterfaces",
+      "name": "nic-sample",
+      "location": "southeastasia",
+      "properties": {
+        "enableIPForwarding": false,
+        "ipConfigurations": [
+          {
+            "name": "ipconfig1",
+            "properties": {
+              "privateIPAllocationMethod": "Dynamic",
+              "subnet": {
+                "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/virtualNetworks/vnet-sample/subnets/app"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "bad": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/networkInterfaces/nic-sample",
+      "type": "Microsoft.Network/networkInterfaces",
+      "name": "nic-sample",
+      "location": "southeastasia",
+      "properties": {
+        "enableIPForwarding": true,
+        "ipConfigurations": [
+          {
+            "name": "ipconfig1",
+            "properties": {
+              "privateIPAllocationMethod": "Dynamic",
+              "subnet": {
+                "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/virtualNetworks/vnet-sample/subnets/app"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

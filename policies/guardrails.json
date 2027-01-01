@@ -1,0 +1,125 @@
+[
+  {
+    "id": "storage-no-public-blob",
+    "area": "storage",
+    "builtIn": "4fa4b6c0-31ca-4c0d-b10d-24b96f62a751"
+  },
+  {
+    "id": "storage-https-only",
+    "area": "storage",
+    "builtIn": "404c3081-a854-4457-ae30-26a93ef643f9"
+  },
+  {
+    "id": "storage-minimum-tls",
+    "area": "storage",
+    "builtIn": "fe83a0eb-a853-422d-aac2-1bffd182c5d0"
+  },
+  {
+    "id": "storage-no-shared-key",
+    "area": "storage",
+    "builtIn": "8c6a50c6-9ffd-4ae7-986f-5fa6111f9a54"
+  },
+  {
+    "id": "keyvault-purge-protection",
+    "area": "keyvault",
+    "builtIn": "0b60c0b2-2dc2-4e1c-b5c9-abbed971de53"
+  },
+  {
+    "id": "keyvault-rbac",
+    "area": "keyvault",
+    "builtIn": "12d4fa5e-1f9f-4c21-97a9-b99b3c6611b5"
+  },
+  {
+    "id": "keyvault-no-public-network",
+    "area": "keyvault",
+    "builtIn": "405c5871-3e91-4644-8a63-58e19d68ff5b"
+  },
+  {
+    "id": "keyvault-soft-delete-retention",
+    "area": "keyvault",
+    "custom": "policies/custom/keyvault/keyvault-soft-delete-retention.json"
+  },
+  {
+    "id": "network-no-management-ports",
+    "area": "network",
+    "custom": "policies/custom/network/network-no-management-ports.json"
+  },
+  {
+    "id": "network-subnet-requires-nsg",
+    "area": "network",
+    "custom": "policies/custom/network/network-subnet-requires-nsg.json"
+  },
+  {
+    "id": "network-no-nic-public-ip",
+    "area": "network",
+    "builtIn": "83a86a26-fd1f-447c-b59d-e51f44264114"
+  },
+  {
+    "id": "network-no-ip-forwarding",
+    "area": "network",
+    "builtIn": "88c0b9da-ce96-4b03-9635-f29a937e2900"
+  },
+  {
+    "id": "compute-managed-disks",
+    "area": "compute",
+    "builtIn": "06a78e20-9358-41c9-923c-fb736d382a4d"
+  },
+  {
+    "id": "compute-allowed-sizes",
+    "area": "compute",
+    "builtIn": "cccc23c7-8427-4f53-ad12-b6a63eb452b3",
+    "parameters": {
+      "listOfAllowedSKUs": ["Standard_B2s", "Standard_B2ms", "Standard_D2s_v5", "Standard_D4s_v5"]
+    }
+  },
+  {
+    "id": "compute-encryption-at-host",
+    "area": "compute",
+    "builtIn": "fc4d8e41-e223-45ea-9bf5-eada37891d87"
+  },
+  {
+    "id": "compute-linux-ssh-keys-only",
+    "area": "compute",
+    "custom": "policies/custom/compute/compute-linux-ssh-keys-only.json"
+  },
+  {
+    "id": "sql-entra-only",
+    "area": "sql",
+    "builtIn": "abda6d70-9778-44e7-84a8-06713e6db027"
+  },
+  {
+    "id": "sql-no-public-network",
+    "area": "sql",
+    "builtIn": "1b8ca024-1d5c-4dec-8995-b1a932b41780"
+  },
+  {
+    "id": "sql-minimum-tls",
+    "area": "sql",
+    "builtIn": "32e6bbec-16b6-44c2-be37-c5b672d103cf"
+  },
+  {
+    "id": "sql-no-open-firewall",
+    "area": "sql",
+    "custom": "policies/custom/sql/sql-no-open-firewall.json"
+  },
+  {
+    "id": "aks-no-local-accounts",
+    "area": "aks",
+    "builtIn": "993c2fcd-2b29-49d2-9eb0-df2c3a730c32"
+  },
+  {
+    "id": "aks-private-cluster",
+    "area": "aks",
+    "builtIn": "040732e8-d947-40b8-95d6-854c95024bf8"
+  },
+  {
+    "id": "aks-azure-rbac",
+    "area": "aks",
+    "custom": "policies/custom/aks/aks-azure-rbac.json"
+  },
+  {
+    "id": "aks-network-policy",
+    "area": "aks",
+    "custom": "policies/custom/aks/aks-network-policy.json"
+  }
+]

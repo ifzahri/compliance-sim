@@ -1,0 +1,34 @@
+{
+  "good": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Sql/servers/sql-sample",
+      "type": "Microsoft.Sql/servers",
+      "name": "sql-sample",
+      "location": "southeastasia",
+      "properties": {
+        "minimalTlsVersion": "1.2",
+        "publicNetworkAccess": "Disabled",
+        "administrators": {
+          "administratorType": "ActiveDirectory",
+          "azureADOnlyAuthentication": true
+        }
+      }
+    }
+  ],
+  "bad": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Sql/servers/sql-sample",
+      "type": "Microsoft.Sql/servers",
+      "name": "sql-sample",
+      "location": "southeastasia",
+      "properties": {
+        "minimalTlsVersion": "1.2",
+        "publicNetworkAccess": "Enabled",
+        "administrators": {
+          "administratorType": "ActiveDirectory",
+          "azureADOnlyAuthentication": true
+        }
+      }
+    }
+  ]
+}

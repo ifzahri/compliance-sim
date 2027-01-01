@@ -1,0 +1,254 @@
+{
+  "resources": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Storage/storageAccounts/stpayprod",
+      "type": "Microsoft.Storage/storageAccounts",
+      "name": "stpayprod",
+      "location": "southeastasia",
+      "sku": {
+        "name": "Standard_ZRS"
+      },
+      "kind": "StorageV2",
+      "properties": {
+        "allowBlobPublicAccess": true,
+        "supportsHttpsTrafficOnly": true,
+        "minimumTlsVersion": "TLS1_0",
+        "allowSharedKeyAccess": false
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-data-prod/providers/Microsoft.Storage/storageAccounts/stdataprod",
+      "type": "Microsoft.Storage/storageAccounts",
+      "name": "stdataprod",
+      "location": "southeastasia",
+      "sku": {
+        "name": "Standard_ZRS"
+      },
+      "kind": "StorageV2",
+      "properties": {
+        "allowBlobPublicAccess": false,
+        "supportsHttpsTrafficOnly": true,
+        "minimumTlsVersion": "TLS1_2",
+        "allowSharedKeyAccess": true
+      }
+    },
+    {
+      "id": "/subscriptions/7c1f4b8e-3a52-4d19-9b6e-2f8a41c0d5e3/resourceGroups/rg-payments-dev/providers/Microsoft.Storage/storageAccounts/stpaydev",
+      "type": "Microsoft.Storage/storageAccounts",
+      "name": "stpaydev",
+      "location": "southeastasia",
+      "sku": {
+        "name": "Standard_ZRS"
+      },
+      "kind": "StorageV2",
+      "properties": {
+        "allowBlobPublicAccess": false,
+        "supportsHttpsTrafficOnly": false,
+        "minimumTlsVersion": "TLS1_2",
+        "allowSharedKeyAccess": false
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.KeyVault/vaults/kv-pay-prod",
+      "type": "Microsoft.KeyVault/vaults",
+      "name": "kv-pay-prod",
+      "location": "southeastasia",
+      "properties": {
+        "tenantId": "00000000-0000-0000-0000-000000000002",
+        "sku": {
+          "family": "A",
+          "name": "standard"
+        },
+        "enableSoftDelete": true,
+        "softDeleteRetentionInDays": 90,
+        "enableRbacAuthorization": true,
+        "publicNetworkAccess": "Enabled"
+      }
+    },
+    {
+      "id": "/subscriptions/3ea85c91-d204-4b7f-8c3e-61f9a2b705d4/resourceGroups/rg-platform/providers/Microsoft.KeyVault/vaults/kv-platform",
+      "type": "Microsoft.KeyVault/vaults",
+      "name": "kv-platform",
+      "location": "southeastasia",
+      "properties": {
+        "tenantId": "00000000-0000-0000-0000-000000000002",
+        "sku": {
+          "family": "A",
+          "name": "standard"
+        },
+        "enableSoftDelete": true,
+        "softDeleteRetentionInDays": 7,
+        "enablePurgeProtection": true,
+        "enableRbacAuthorization": true,
+        "publicNetworkAccess": "Disabled"
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Network/networkSecurityGroups/nsg-batch",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "name": "nsg-batch",
+      "location": "southeastasia",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "rule1",
+            "properties": {
+              "priority": 100,
+              "protocol": "Tcp",
+              "access": "Allow",
+              "direction": "Inbound",
+              "sourcePortRange": "*",
+              "destinationAddressPrefix": "*",
+              "sourceAddressPrefix": "*",
+              "destinationPortRange": "22"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Network/virtualNetworks/vnet-prod",
+      "type": "Microsoft.Network/virtualNetworks",
+      "name": "vnet-prod",
+      "location": "southeastasia",
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": ["10.10.0.0/16"]
+        },
+        "subnets": [
+          {
+            "name": "app",
+            "properties": {
+              "addressPrefix": "10.10.1.0/24"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Network/networkInterfaces/nic-batch-prod",
+      "type": "Microsoft.Network/networkInterfaces",
+      "name": "nic-batch-prod",
+      "location": "southeastasia",
+      "properties": {
+        "enableIPForwarding": false,
+        "ipConfigurations": [
+          {
+            "name": "ipconfig1",
+            "properties": {
+              "privateIPAllocationMethod": "Dynamic",
+              "subnet": {
+                "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Network/virtualNetworks/vnet-sample/subnets/app"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Compute/virtualMachines/vm-batch-prod",
+      "type": "Microsoft.Compute/virtualMachines",
+      "name": "vm-batch-prod",
+      "location": "southeastasia",
+      "properties": {
+        "hardwareProfile": {
+          "vmSize": "Standard_D2s_v5"
+        },
+        "storageProfile": {
+          "osDisk": {
+            "name": "os",
+            "createOption": "FromImage",
+            "managedDisk": {
+              "storageAccountType": "Premium_LRS"
+            }
+          }
+        },
+        "osProfile": {
+          "computerName": "vm-sample",
+          "adminUsername": "azureuser",
+          "linuxConfiguration": {
+            "disablePasswordAuthentication": true
+          }
+        },
+        "securityProfile": {
+          "encryptionAtHost": false
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/7c1f4b8e-3a52-4d19-9b6e-2f8a41c0d5e3/resourceGroups/rg-payments-dev/providers/Microsoft.Compute/virtualMachines/vm-dev-tools",
+      "type": "Microsoft.Compute/virtualMachines",
+      "name": "vm-dev-tools",
+      "location": "southeastasia",
+      "properties": {
+        "hardwareProfile": {
+          "vmSize": "Standard_D2s_v5"
+        },
+        "storageProfile": {
+          "osDisk": {
+            "name": "os",
+            "createOption": "FromImage",
+            "managedDisk": {
+              "storageAccountType": "Premium_LRS"
+            }
+          }
+        },
+        "osProfile": {
+          "computerName": "vm-sample",
+          "adminUsername": "azureuser",
+          "linuxConfiguration": {
+            "disablePasswordAuthentication": false
+          }
+        },
+        "securityProfile": {
+          "encryptionAtHost": true
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Sql/servers/sql-pay-prod",
+      "type": "Microsoft.Sql/servers",
+      "name": "sql-pay-prod",
+      "location": "southeastasia",
+      "properties": {
+        "minimalTlsVersion": "1.0",
+        "publicNetworkAccess": "Enabled",
+        "administrators": {
+          "administratorType": "ActiveDirectory",
+          "azureADOnlyAuthentication": true
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.ContainerService/managedClusters/aks-pay-prod",
+      "type": "Microsoft.ContainerService/managedClusters",
+      "name": "aks-pay-prod",
+      "location": "southeastasia",
+      "properties": {
+        "dnsPrefix": "sample",
+        "disableLocalAccounts": false,
+        "aadProfile": {
+          "managed": true,
+          "enableAzureRBAC": true
+        },
+        "apiServerAccessProfile": {
+          "enablePrivateCluster": true
+        },
+        "networkProfile": {
+          "networkPlugin": "azure"
+        }
+      }
+    }
+  ],
+  "assignments": [
+    {
+      "id": "pa-legacy",
+      "guardrailId": "network-no-nic-public-ip",
+      "scope": "/providers/Microsoft.Management/managementGroups/nusantara-pay",
+      "mode": "deny",
+      "notScopes": [],
+      "history": ["deny"]
+    }
+  ],
+  "exemptions": []
+}

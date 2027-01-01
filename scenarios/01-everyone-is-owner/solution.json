@@ -1,0 +1,360 @@
+{
+  "findings": [
+    {
+      "assignmentId": "ra-03",
+      "categories": ["excessive-role"],
+      "severity": ["high", "critical"],
+      "nist": ["AC-6", "AC-6(5)", "AC-2"],
+      "explanation": "Standing Owner on production. Ayu is already eligible to activate Owner for four hours with approval."
+    },
+    {
+      "assignmentId": "ra-04",
+      "categories": ["guest-access", "excessive-role", "stale"],
+      "severity": ["critical", "high"],
+      "nist": ["AC-2", "AC-2(3)", "AC-6", "AC-6(5)"],
+      "explanation": "A guest whose contract has ended still owns production."
+    },
+    {
+      "assignmentId": "ra-05",
+      "categories": ["excessive-role"],
+      "severity": ["critical", "high"],
+      "nist": ["AC-6", "AC-5", "AC-3", "AC-2"],
+      "explanation": "Assigned at the management group, so every developer can change production."
+    },
+    {
+      "assignmentId": "ra-06",
+      "categories": ["excessive-role", "stale"],
+      "severity": ["high", "medium"],
+      "nist": ["AC-6", "AC-2", "AC-5"],
+      "explanation": "Incident access that was never removed."
+    },
+    {
+      "assignmentId": "ra-07",
+      "categories": ["self-escalation", "excessive-role"],
+      "severity": ["critical", "high"],
+      "nist": ["AC-6", "AC-6(5)", "AC-5", "AC-6(1)"],
+      "explanation": "User Access Administrator can grant itself Owner anywhere in the company."
+    },
+    {
+      "assignmentId": "ra-08",
+      "categories": ["excessive-role", "self-escalation"],
+      "severity": ["high", "critical"],
+      "nist": ["AC-6", "AC-6(5)", "AC-5"],
+      "explanation": "The pipeline deploys resources and does not need to assign roles."
+    },
+    {
+      "assignmentId": "ra-11",
+      "categories": ["identity-takeover", "excessive-role"],
+      "severity": ["critical", "high"],
+      "nist": ["AC-6", "AC-5", "AC-6(1)", "AC-3"],
+      "explanation": "Anyone who can run commands on the dev build runner inherits Contributor on production."
+    },
+    {
+      "assignmentId": "ra-14",
+      "categories": ["data-access", "excessive-role"],
+      "severity": ["medium", "high"],
+      "nist": ["AC-6", "AC-3"],
+      "explanation": "Analysts read exports. They do not need to change, delete or re-permission them."
+    },
+    {
+      "assignmentId": "ra-15",
+      "categories": ["data-access", "excessive-role"],
+      "severity": ["medium", "high"],
+      "nist": ["AC-6", "AC-3"],
+      "explanation": "Contributor does not grant blob reads. It does allow listing account keys, which bypasses data roles."
+    },
+    {
+      "assignmentId": "ra-18",
+      "categories": ["data-access", "excessive-role"],
+      "severity": ["high", "medium"],
+      "nist": ["AC-6", "AC-5", "AC-3"],
+      "explanation": "Reviewing vault settings needs Reader. This role reads every production secret."
+    },
+    {
+      "assignmentId": "ra-20",
+      "categories": ["leaver", "stale"],
+      "severity": ["high", "medium"],
+      "nist": ["AC-2", "AC-2(3)", "PS-4"],
+      "explanation": "The account is disabled, but re-enabling it would restore production access."
+    },
+    {
+      "assignmentId": "ra-21",
+      "categories": ["orphaned"],
+      "severity": ["low", "medium"],
+      "nist": ["AC-2", "AC-2(3)"],
+      "explanation": "The principal no longer exists."
+    },
+    {
+      "assignmentId": "ra-22",
+      "categories": ["stale"],
+      "severity": ["medium", "low"],
+      "nist": ["AC-2", "AC-2(3)"],
+      "explanation": "No owner and no sign-in for 212 days, with read access to the whole company."
+    },
+    {
+      "assignmentId": "ra-24",
+      "categories": ["redundant"],
+      "severity": ["low"],
+      "nist": ["AC-2", "AC-6"],
+      "explanation": "Duplicates grp-platform, so removing Bima from the group would not remove access."
+    }
+  ],
+  "forbidden": [
+    {
+      "principalId": "ayu",
+      "action": "Microsoft.Authorization/roleAssignments/write",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16",
+      "plane": "control",
+      "why": "Ayu needs PIM approval to assign production roles"
+    },
+    {
+      "principalId": "citra",
+      "action": "Microsoft.ContainerService/managedClusters/write",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod",
+      "plane": "control",
+      "why": "Developers cannot change production"
+    },
+    {
+      "principalId": "dimas",
+      "action": "Microsoft.ContainerService/managedClusters/write",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod",
+      "plane": "control",
+      "why": "The build runner no longer leads to production"
+    },
+    {
+      "principalId": "id-dev-deploy",
+      "action": "Microsoft.Resources/deployments/write",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod",
+      "plane": "control",
+      "why": "The dev identity cannot deploy to production"
+    },
+    {
+      "principalId": "hana",
+      "action": "Microsoft.Authorization/roleAssignments/write",
+      "scope": "/providers/Microsoft.Management/managementGroups/nusantara-pay",
+      "plane": "control",
+      "why": "The service desk cannot grant itself roles"
+    },
+    {
+      "principalId": "sp-cicd-payments",
+      "action": "Microsoft.Authorization/roleAssignments/write",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod",
+      "plane": "control",
+      "why": "The pipeline cannot assign roles"
+    },
+    {
+      "principalId": "eka",
+      "action": "Microsoft.Storage/storageAccounts/listKeys/action",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-data-prod/providers/Microsoft.Storage/storageAccounts/stdataprod",
+      "plane": "control",
+      "why": "Analysts cannot list storage keys"
+    },
+    {
+      "principalId": "eka",
+      "action": "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-data-prod/providers/Microsoft.Storage/storageAccounts/stdataprod",
+      "plane": "data",
+      "why": "Analysts cannot delete exports"
+    },
+    {
+      "principalId": "farah",
+      "action": "Microsoft.KeyVault/vaults/secrets/getSecret/action",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.KeyVault/vaults/kv-pay-prod",
+      "plane": "data",
+      "why": "Security analysts cannot read production secrets"
+    }
+  ],
+  "retired": ["rudi", "intan", "sp-legacy-reporting", "8f0c2a51-0000-4000-8000-00000000dead"],
+  "roleAdmins": ["bg-admin"],
+  "required": [
+    {
+      "principalId": "bg-admin",
+      "action": "Microsoft.Authorization/roleAssignments/write",
+      "scope": "/providers/Microsoft.Management/managementGroups/nusantara-pay",
+      "plane": "control",
+      "why": "Emergency access works"
+    },
+    {
+      "principalId": "ayu",
+      "action": "Microsoft.Resources/subscriptions/resourceGroups/read",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16",
+      "plane": "control",
+      "why": "The platform lead can see production"
+    },
+    {
+      "principalId": "ayu",
+      "action": "Microsoft.ContainerRegistry/registries/write",
+      "scope": "/subscriptions/3ea85c91-d204-4b7f-8c3e-61f9a2b705d4/resourceGroups/rg-platform/providers/Microsoft.ContainerRegistry/registries/acrnusantara",
+      "plane": "control",
+      "why": "Platform manages the registry"
+    },
+    {
+      "principalId": "bima",
+      "action": "Microsoft.OperationalInsights/workspaces/write",
+      "scope": "/subscriptions/3ea85c91-d204-4b7f-8c3e-61f9a2b705d4/resourceGroups/rg-platform/providers/Microsoft.OperationalInsights/workspaces/law-nusantara",
+      "plane": "control",
+      "why": "Platform manages logging"
+    },
+    {
+      "principalId": "citra",
+      "action": "Microsoft.Resources/deployments/write",
+      "scope": "/subscriptions/7c1f4b8e-3a52-4d19-9b6e-2f8a41c0d5e3/resourceGroups/rg-payments-dev",
+      "plane": "control",
+      "why": "Developers can deploy to dev"
+    },
+    {
+      "principalId": "citra",
+      "action": "Microsoft.ContainerService/managedClusters/read",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.ContainerService/managedClusters/aks-pay-prod",
+      "plane": "control",
+      "why": "Developers can view the production payment API"
+    },
+    {
+      "principalId": "dimas",
+      "action": "Microsoft.Compute/virtualMachines/runCommand/action",
+      "scope": "/subscriptions/7c1f4b8e-3a52-4d19-9b6e-2f8a41c0d5e3/resourceGroups/rg-payments-dev/providers/Microsoft.Compute/virtualMachines/vm-dev-tools",
+      "plane": "control",
+      "why": "Dimas can maintain the build runner"
+    },
+    {
+      "principalId": "id-dev-deploy",
+      "action": "Microsoft.Resources/deployments/write",
+      "scope": "/subscriptions/7c1f4b8e-3a52-4d19-9b6e-2f8a41c0d5e3/resourceGroups/rg-payments-dev",
+      "plane": "control",
+      "why": "The runner deploys to dev"
+    },
+    {
+      "principalId": "sp-cicd-payments",
+      "action": "Microsoft.Resources/deployments/write",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod",
+      "plane": "control",
+      "why": "The pipeline deploys to production"
+    },
+    {
+      "principalId": "sp-cicd-payments",
+      "action": "Microsoft.ContainerService/managedClusters/write",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.ContainerService/managedClusters/aks-pay-prod",
+      "plane": "control",
+      "why": "The pipeline updates the cluster"
+    },
+    {
+      "principalId": "id-batch-prod",
+      "action": "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.Storage/storageAccounts/stpayprod",
+      "plane": "data",
+      "why": "Settlement files are written"
+    },
+    {
+      "principalId": "id-batch-prod",
+      "action": "Microsoft.KeyVault/vaults/secrets/getSecret/action",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.KeyVault/vaults/kv-pay-prod",
+      "plane": "data",
+      "why": "The settlement job reads its secret"
+    },
+    {
+      "principalId": "id-aks-pay",
+      "action": "Microsoft.ContainerRegistry/registries/pull/read",
+      "scope": "/subscriptions/3ea85c91-d204-4b7f-8c3e-61f9a2b705d4/resourceGroups/rg-platform/providers/Microsoft.ContainerRegistry/registries/acrnusantara",
+      "plane": "control",
+      "why": "The payment API pulls images"
+    },
+    {
+      "principalId": "eka",
+      "action": "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-data-prod/providers/Microsoft.Storage/storageAccounts/stdataprod",
+      "plane": "data",
+      "why": "Analysts read exports"
+    },
+    {
+      "principalId": "farah",
+      "action": "Microsoft.KeyVault/vaults/read",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod/providers/Microsoft.KeyVault/vaults/kv-pay-prod",
+      "plane": "control",
+      "why": "Security can review vault settings"
+    },
+    {
+      "principalId": "farah",
+      "action": "Microsoft.Security/assessments/read",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16",
+      "plane": "control",
+      "why": "Security sees Defender findings"
+    },
+    {
+      "principalId": "gilang",
+      "action": "Microsoft.CostManagement/exports/read",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16",
+      "plane": "control",
+      "why": "Finance sees costs"
+    },
+    {
+      "principalId": "hana",
+      "action": "Microsoft.Authorization/roleAssignments/read",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16",
+      "plane": "control",
+      "why": "The service desk can look up access"
+    },
+    {
+      "principalId": "sp-backup",
+      "action": "Microsoft.RecoveryServices/Vaults/backupJobs/read",
+      "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16",
+      "plane": "control",
+      "why": "Backups are monitored"
+    }
+  ],
+  "reference": {
+    "remove": [
+      "ra-03",
+      "ra-04",
+      "ra-05",
+      "ra-06",
+      "ra-07",
+      "ra-08",
+      "ra-11",
+      "ra-14",
+      "ra-15",
+      "ra-18",
+      "ra-20",
+      "ra-21",
+      "ra-22",
+      "ra-24"
+    ],
+    "add": [
+      {
+        "id": "fix-1",
+        "principalId": "grp-platform",
+        "role": "Reader",
+        "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16"
+      },
+      {
+        "id": "fix-2",
+        "principalId": "grp-developers",
+        "role": "Contributor",
+        "scope": "/subscriptions/7c1f4b8e-3a52-4d19-9b6e-2f8a41c0d5e3"
+      },
+      {
+        "id": "fix-3",
+        "principalId": "grp-developers",
+        "role": "Reader",
+        "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod"
+      },
+      {
+        "id": "fix-4",
+        "principalId": "sp-cicd-payments",
+        "role": "Contributor",
+        "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-payments-prod"
+      },
+      {
+        "id": "fix-5",
+        "principalId": "grp-data",
+        "role": "Storage Blob Data Reader",
+        "scope": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-data-prod/providers/Microsoft.Storage/storageAccounts/stdataprod"
+      },
+      {
+        "id": "fix-6",
+        "principalId": "hana",
+        "role": "Reader",
+        "scope": "/providers/Microsoft.Management/managementGroups/nusantara-pay"
+      }
+    ]
+  }
+}

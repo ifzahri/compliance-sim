@@ -1,0 +1,96 @@
+{
+  "good": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/virtualNetworks/vnet-sample",
+      "type": "Microsoft.Network/virtualNetworks",
+      "name": "vnet-sample",
+      "location": "southeastasia",
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": ["10.10.0.0/16"]
+        },
+        "subnets": [
+          {
+            "name": "app",
+            "properties": {
+              "addressPrefix": "10.10.1.0/24",
+              "networkSecurityGroup": {
+                "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/networkSecurityGroups/nsg-sample"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/virtualNetworks/vnet-sample",
+      "type": "Microsoft.Network/virtualNetworks",
+      "name": "vnet-sample",
+      "location": "southeastasia",
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": ["10.10.0.0/16"]
+        },
+        "subnets": [
+          {
+            "name": "GatewaySubnet",
+            "properties": {
+              "addressPrefix": "10.10.1.0/24"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/virtualNetworks/vnet-sample/subnets/AzureFirewallSubnet",
+      "type": "Microsoft.Network/virtualNetworks/subnets",
+      "name": "AzureFirewallSubnet",
+      "location": "southeastasia",
+      "properties": {
+        "addressPrefix": "10.10.2.0/24"
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/virtualNetworks/vnet-sample/subnets/data",
+      "type": "Microsoft.Network/virtualNetworks/subnets",
+      "name": "data",
+      "location": "southeastasia",
+      "properties": {
+        "addressPrefix": "10.10.2.0/24",
+        "networkSecurityGroup": {
+          "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/networkSecurityGroups/nsg-sample"
+        }
+      }
+    }
+  ],
+  "bad": [
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/virtualNetworks/vnet-sample",
+      "type": "Microsoft.Network/virtualNetworks",
+      "name": "vnet-sample",
+      "location": "southeastasia",
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": ["10.10.0.0/16"]
+        },
+        "subnets": [
+          {
+            "name": "app",
+            "properties": {
+              "addressPrefix": "10.10.1.0/24"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/b94e2d07-6c1a-4f83-a5d2-0e7b93c48a16/resourceGroups/rg-policy-test/providers/Microsoft.Network/virtualNetworks/vnet-sample/subnets/data",
+      "type": "Microsoft.Network/virtualNetworks/subnets",
+      "name": "data",
+      "location": "southeastasia",
+      "properties": {
+        "addressPrefix": "10.10.2.0/24"
+      }
+    }
+  ]
+}

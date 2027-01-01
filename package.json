@@ -1,0 +1,44 @@
+{
+  "name": "cloud-security-sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run dev -w @sandbox/api\" \"npm run dev -w @sandbox/web\"",
+    "build": "npm run build -w @sandbox/web",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:policies": "tsx scripts/test-policies.ts",
+    "sync:azure": "tsx scripts/sync-azure.ts",
+    "sync:scf": "tsx scripts/sync-scf.ts",
+    "export:aliases": "tsx scripts/export-aliases.ts",
+    "start": "npm run build && concurrently -k -n api,web \"npm run start -w @sandbox/api\" \"npm run preview -w @sandbox/web\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "dompurify": "^3.5.2"
+  }
+}

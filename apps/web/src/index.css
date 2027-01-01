@@ -1,0 +1,291 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter/wght.css';
+
+/*
+ * Colour, radius, shadow and type values follow the Atlassian Design System light theme
+ * (@atlaskit/tokens 20.18.0, Apache-2.0). The comment names the source token where ours differs.
+ * Atlassian Sans is not licensed for reuse, so Inter stands in for it.
+ * `static` keeps tokens that only charts and the access graph use.
+ */
+@theme static {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, Menlo, 'Cascadia Mono', Consolas, monospace;
+  --font-weight-bold: 653;
+
+  --color-ink: #292a2e; /* text */
+  --color-muted: #505258; /* text-subtle */
+  --color-subtlest: #6b6e76; /* text-subtlest */
+  --color-disabled: #080f214a; /* text-disabled */
+  --color-line: #0b120e24; /* border */
+  --color-line-input: #8c8f97; /* border-input */
+  --color-canvas: #f8f8f8; /* surface-sunken */
+  --color-neutral: #0515240f; /* background-neutral */
+  --color-neutral-hover: #0b120e24;
+  --color-neutral-press: #080f214a;
+  --color-blanket: #050c1f75;
+
+  --color-brand: #1868db; /* background-brand-bold, link, text-selected */
+  --color-brand-dark: #1558bc; /* background-brand-bold-hovered */
+  --color-brand-darker: #144794; /* background-brand-bold-pressed */
+  --color-focus: #4688ec; /* border-focused */
+  --color-selected: #e9f2fe; /* background-selected */
+  --color-selected-hover: #cfe1fd;
+
+  /* Status: text, icon, message background, lozenge background, lozenge text. */
+  --color-good: #4c6b1f;
+  --color-good-icon: #6a9a23;
+  --color-good-soft: #d3f1a7;
+  --color-good-strong: #37471f;
+  --color-bad: #ae2e24;
+  --color-bad-icon: #c9372c;
+  --color-bad-wash: #ffeceb;
+  --color-bad-soft: #ffd5d2;
+  --color-bad-strong: #5d1f1a;
+  --color-warn: #9e4c00;
+  --color-warn-icon: #e06c00;
+  --color-warn-wash: #fff5db;
+  --color-warn-soft: #fce4a6;
+  --color-warn-strong: #693200;
+  --color-info-icon: #357de8;
+  --color-info-wash: #e9f2fe;
+  --color-info-soft: #cfe1fd;
+  --color-info-strong: #123263;
+
+  --color-chart-bad: #e2483d;
+  --color-chart-good: #82b536;
+  --color-chart-neutral: #8c8f97;
+
+  --shadow-raised: 0 1px 1px #1e1f2140, 0 0 1px #1e1f214f;
+  --shadow-overlay: 0 8px 12px #1e1f2126, 0 0 1px #1e1f214f;
+  --ease-out-practical: cubic-bezier(0.4, 1, 0.6, 1);
+  --ease-out-bold: cubic-bezier(0, 0.4, 0, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    accent-color: var(--color-brand);
+  }
+  body {
+    @apply bg-white text-sm text-ink;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-selected-hover);
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-bold text-balance;
+  }
+  strong {
+    @apply font-semibold;
+  }
+  code {
+    @apply rounded bg-neutral px-1 py-0.5 font-mono text-[0.875em] break-words;
+  }
+  button,
+  select,
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn,
+  .btn-primary {
+    @apply inline-flex h-8 items-center justify-center gap-1.5 rounded-md px-3 font-medium whitespace-nowrap transition-colors duration-150 ease-out-practical;
+  }
+  .btn {
+    @apply border border-line bg-white text-muted hover:bg-neutral active:bg-neutral-hover;
+  }
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-dark active:bg-brand-darker;
+  }
+  .btn:disabled,
+  .btn-primary:disabled {
+    @apply border-transparent bg-neutral text-disabled;
+  }
+  /* For buttons inside table rows: no taller than a line of text. */
+  .btn-compact {
+    @apply -my-0.5 h-6 px-2;
+  }
+  .btn-link,
+  .btn-link-danger {
+    @apply rounded-xs font-medium underline-offset-2 hover:underline disabled:text-disabled disabled:no-underline;
+  }
+  .btn-link {
+    @apply text-brand active:text-brand-dark;
+  }
+  .btn-link-danger {
+    @apply text-bad;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-line-input bg-white px-2 py-[5px] transition-colors duration-150 ease-out-practical placeholder:text-subtlest hover:bg-canvas;
+  }
+  .field:focus {
+    @apply border-focus bg-white outline-1 -outline-offset-2 outline-focus;
+  }
+  select.field {
+    appearance: none;
+    padding-right: 1.75rem;
+    text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23505258' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");
+    background-position: right 0.375rem center;
+    background-repeat: no-repeat;
+  }
+
+  .card {
+    @apply rounded-xl border border-line bg-white shadow-raised;
+  }
+  .card-head {
+    @apply flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line px-4 py-2.5;
+  }
+  .code-block {
+    @apply overflow-auto rounded-md bg-canvas p-3 font-mono text-xs leading-5;
+  }
+
+  /* Tables scroll inside their card on small screens instead of squashing. */
+  .data-table {
+    @apply w-full min-w-2xl text-left;
+  }
+  .data-table th {
+    @apply border-b border-line bg-canvas px-4 py-2.5 text-xs font-semibold text-muted;
+  }
+  .data-table td {
+    @apply border-b border-line px-4 py-3 align-top tabular-nums;
+  }
+  .data-table tbody tr {
+    @apply transition-colors duration-150 hover:bg-selected/60;
+  }
+  .data-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .command-bar {
+    @apply flex flex-wrap items-center gap-1 border-y border-line py-1.5;
+  }
+  .command-bar .btn {
+    @apply border-transparent bg-transparent;
+  }
+  .command-bar .btn:enabled:hover,
+  .command-bar a.btn:hover {
+    @apply bg-neutral;
+  }
+  .command-bar .btn:disabled {
+    @apply text-disabled;
+  }
+
+  dialog[open] {
+    animation: dialog-in 250ms var(--ease-out-bold);
+  }
+  dialog.panel[open] {
+    display: flex;
+    flex-direction: column;
+    border: 0;
+  }
+  dialog::backdrop {
+    background: var(--color-blanket);
+  }
+  .react-flow__handle {
+    visibility: hidden;
+  }
+  .skeleton {
+    @apply animate-pulse rounded bg-neutral;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateX(2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@layer base {
+  p,
+  li {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .icon-button {
+    @apply grid size-8 shrink-0 place-items-center rounded-md text-muted transition-colors duration-150 hover:bg-neutral active:bg-neutral-hover max-md:size-11;
+  }
+  .data-table .btn-link,
+  .data-table .btn-link-danger,
+  nav[aria-label='Breadcrumb'] .btn-link {
+    @apply inline-flex min-h-6 items-center;
+  }
+}
+
+/* Touch screens get finger-sized targets. */
+@media (max-width: 767px) {
+  .btn,
+  .btn-primary,
+  .field,
+  summary,
+  .data-table .btn-link,
+  .data-table .btn-link-danger,
+  nav[aria-label='Breadcrumb'] .btn-link {
+    min-height: 2.75rem;
+  }
+  summary {
+    align-content: center;
+  }
+
+  /* A table too wide for a phone becomes one block per row, each value under its column name. */
+  .data-table.stack,
+  .stack tbody,
+  .stack tr,
+  .stack td {
+    display: block;
+    width: auto !important;
+    min-width: 0;
+  }
+  .stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .stack tr {
+    border-bottom: 1px solid var(--color-line);
+    padding-block: 0.5rem;
+  }
+  .stack tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .data-table.stack td {
+    border: 0;
+    padding: 0.25rem 1rem;
+    text-align: left;
+    white-space: normal;
+  }
+  .stack td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-subtlest);
+  }
+}

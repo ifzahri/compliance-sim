@@ -1,0 +1,18 @@
+{
+  "name": "@sandbox/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "@sandbox/arm-client": "*",
+    "@sandbox/controls": "*",
+    "@sandbox/iam-engine": "*",
+    "@sandbox/policy-engine": "*",
+    "fastify": "^5.12.10",
+    "zod": "^4.6.7"
+  }
+}

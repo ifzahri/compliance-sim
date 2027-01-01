@@ -1,0 +1,168 @@
+{
+  "properties": {
+    "displayName": "Network security groups should not expose management ports to the internet",
+    "policyType": "Custom",
+    "mode": "All",
+    "description": "Blocks inbound allow rules from any source to SSH or RDP. Covers inline and separately deployed rules, port ranges and wildcards. The Microsoft built-ins for this are deprecated.",
+    "metadata": {
+      "version": "1.0.0",
+      "category": "network",
+      "controlsFrom": "22730e10-96f6-4aac-ad84-9383d35b5917"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "allowedValues": ["Audit", "Deny", "Disabled"],
+        "defaultValue": "Audit",
+        "metadata": {
+          "displayName": "Effect"
+        }
+      },
+      "ports": {
+        "type": "Array",
+        "defaultValue": [22, 3389]
+      }
+    },
+    "policyRule": {
+      "if": {
+        "anyOf": [
+          {
+            "allOf": [
+              {
+                "field": "type",
+                "equals": "Microsoft.Network/networkSecurityGroups"
+              },
+              {
+                "count": {
+                  "field": "Microsoft.Network/networkSecurityGroups/securityRules[*]",
+                  "where": {
+                    "allOf": [
+                      {
+                        "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].access",
+                        "equals": "Allow"
+                      },
+                      {
+                        "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].direction",
+                        "equals": "Inbound"
+                      },
+                      {
+                        "anyOf": [
+                          {
+                            "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix",
+                            "in": ["*", "Internet", "Any", "0.0.0.0/0", "::/0"]
+                          },
+                          {
+                            "count": {
+                              "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]",
+                              "where": {
+                                "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]",
+                                "in": ["*", "Internet", "Any", "0.0.0.0/0", "::/0"]
+                              }
+                            },
+                            "greater": 0
+                          }
+                        ]
+                      },
+                      {
+                        "count": {
+                          "value": "[parameters('ports')]",
+                          "name": "port",
+                          "where": {
+                            "anyOf": [
+                              {
+                                "value": "[if(empty(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRange')), 'false', if(equals(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRange'), '*'), 'true', and(greaterOrEquals(current('port'), int(first(split(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRange'), '-')))), lessOrEquals(current('port'), int(last(split(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRange'), '-')))))))]",
+                                "equals": "true"
+                              },
+                              {
+                                "count": {
+                                  "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRanges[*]",
+                                  "where": {
+                                    "value": "[if(empty(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRanges[*]')), 'false', if(equals(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRanges[*]'), '*'), 'true', and(greaterOrEquals(current('port'), int(first(split(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRanges[*]'), '-')))), lessOrEquals(current('port'), int(last(split(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRanges[*]'), '-')))))))]",
+                                    "equals": "true"
+                                  }
+                                },
+                                "greater": 0
+                              }
+                            ]
+                          }
+                        },
+                        "greater": 0
+                      }
+                    ]
+                  }
+                },
+                "greater": 0
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "field": "type",
+                "equals": "Microsoft.Network/networkSecurityGroups/securityRules"
+              },
+              {
+                "allOf": [
+                  {
+                    "field": "Microsoft.Network/networkSecurityGroups/securityRules/access",
+                    "equals": "Allow"
+                  },
+                  {
+                    "field": "Microsoft.Network/networkSecurityGroups/securityRules/direction",
+                    "equals": "Inbound"
+                  },
+                  {
+                    "anyOf": [
+                      {
+                        "field": "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix",
+                        "in": ["*", "Internet", "Any", "0.0.0.0/0", "::/0"]
+                      },
+                      {
+                        "count": {
+                          "field": "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]",
+                          "where": {
+                            "field": "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]",
+                            "in": ["*", "Internet", "Any", "0.0.0.0/0", "::/0"]
+                          }
+                        },
+                        "greater": 0
+                      }
+                    ]
+                  },
+                  {
+                    "count": {
+                      "value": "[parameters('ports')]",
+                      "name": "port",
+                      "where": {
+                        "anyOf": [
+                          {
+                            "value": "[if(empty(field('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRange')), 'false', if(equals(field('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRange'), '*'), 'true', and(greaterOrEquals(current('port'), int(first(split(field('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRange'), '-')))), lessOrEquals(current('port'), int(last(split(field('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRange'), '-')))))))]",
+                            "equals": "true"
+                          },
+                          {
+                            "count": {
+                              "field": "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]",
+                              "where": {
+                                "value": "[if(empty(current('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]')), 'false', if(equals(current('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]'), '*'), 'true', and(greaterOrEquals(current('port'), int(first(split(current('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]'), '-')))), lessOrEquals(current('port'), int(last(split(current('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]'), '-')))))))]",
+                                "equals": "true"
+                              }
+                            },
+                            "greater": 0
+                          }
+                        ]
+                      }
+                    },
+                    "greater": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}
